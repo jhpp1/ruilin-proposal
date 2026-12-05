@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>瑞林装饰｜提案索引</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%230D0C0B'/><text x='32' y='45' font-size='34' font-family='serif' fill='%23C2A05A' text-anchor='middle'>瑞</text></svg>">
+<link rel="preconnect" href="https://miaoda.feishu.cn" crossorigin>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@200;300;400;500&family=Noto+Sans+SC:wght@200;300;400&family=Jost:wght@200;300;400;500&display=swap">
+<style>
+:root{
+  --bg:#0C0B0A;
+  --bg-2:#151311;
+  --ink:#F0EAE0;
+  --ink-2:#D8D0C3;
+  --muted:#8E8371;
+  --accent:#C2A05A;
+  --line:rgba(194,160,90,.16);
+  --line-2:rgba(194,160,90,.34);
+  --hatch:rgba(194,160,90,.07);
+  --glow:rgba(194,160,90,.17);
+  --glow-2:rgba(122,88,42,.16);
+  --rail:88px;
+  --pad:clamp(24px,5vw,88px);
+  --serif:"Noto Serif SC","Songti SC",serif;
+  --sans:"Noto Sans SC","PingFang SC",system-ui,sans-serif;
+  --latin:"Jost","Helvetica Neue",Arial,sans-serif;
+  --ease:cubic-bezier(.22,.68,0,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:300;
+  line-height:1.8;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100svh;
+}
+::selection{background:var(--accent);color:var(--bg)}
+a{color:inherit;text-decoration:none}
+
+/* ---------- 环境光 ---------- */
+body::before{
+  content:"";position:fixed;inset:-16% -10%;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(46vw 46vw at 88% -8%,var(--glow),transparent 62%),
+    radial-gradient(44vw 44vw at -6% 104%,var(--glow-2),transparent 62%),
+    radial-gradient(60vw 40vw at 40% 52%,var(--glow-2),transparent 76%);
+}
+main{position:relative;z-index:1;margin-left:var(--rail)}
+:root{}
+
+/* ---------- 左侧竖栏 ---------- */
+.rail{
+  position:fixed;left:0;top:0;bottom:0;width:var(--rail);z-index:60;
+  display:flex;flex-direction:column;align-items:center;justify-content:space-between;
+  padding:34px 0 30px;border-right:1px solid var(--line);background:var(--bg);
+}
+.rail .mark{font-family:var(--serif);font-size:15px;letter-spacing:.34em;color:var(--ink);
+  writing-mode:vertical-rl;text-orientation:upright}
+.rail .en{font-family:var(--latin);font-size:8px;letter-spacing:.42em;color:var(--muted);
+  writing-mode:vertical-rl}
+.rail .dot{width:5px;height:5px;border-radius:50%;background:var(--accent);
+  box-shadow:0 0 16px 2px var(--glow)}
+
+/* ---------- 顶部进度 ---------- */
+.prog{position:fixed;top:0;left:var(--rail);right:0;height:1px;z-index:70}
+.prog i{display:block;height:100%;width:0;background:var(--accent);box-shadow:0 0 16px var(--accent);transition:width .1s linear}
+
+/* ---------- 版心 ---------- */
+.wrap{padding:0 var(--pad)}
+.inner{max-width:1240px;margin:0 auto}
+
+/* ---------- 首屏 ---------- */
+.hero{padding-top:clamp(26px,4vh,44px);padding-bottom:clamp(28px,5vh,56px);position:relative}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap;
+  border-bottom:1px solid var(--line);padding-bottom:16px;
+  font-family:var(--latin);font-size:8.5px;letter-spacing:.34em;color:var(--muted)}
+.hero-top b{color:var(--ink);font-weight:400}
+.hero-top .r{text-align:right}
+
+.hero-main{padding:clamp(48px,10vh,120px) 0 clamp(24px,5vh,52px);position:relative}
+.hero-main .kicker{display:flex;align-items:center;gap:14px;font-family:var(--latin);
+  font-size:9px;letter-spacing:.44em;color:var(--accent);margin-bottom:clamp(20px,3.4vh,34px)}
+.hero-main .kicker s{display:block;width:52px;height:1px;background:var(--accent);text-decoration:none;box-shadow:0 0 18px var(--accent)}
+.hero-main h1{font-family:var(--serif);font-weight:200;letter-spacing:.08em;line-height:1.04;
+  font-size:clamp(44px,9vw,124px);text-shadow:0 0 110px var(--glow)}
+.hero-main h1 em{font-style:normal;color:var(--accent)}
+.hero-main .sub{margin-top:clamp(20px,3.4vh,34px);font-size:clamp(12px,1.1vw,14.5px);
+  letter-spacing:.14em;color:var(--muted);line-height:2.15;max-width:36em}
+
+/* 统计 */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;
+  background:var(--line);border:1px solid var(--line);margin-top:clamp(30px,6vh,64px)}
+.stats div{padding:20px 18px;background:linear-gradient(158deg,rgba(255,255,255,.032),transparent 62%),var(--bg)}
+.stats dt{font-family:var(--latin);font-size:8px;letter-spacing:.4em;color:var(--muted);margin-bottom:9px}
+.stats dd{font-family:var(--serif);font-size:clamp(17px,2vw,21px);letter-spacing:.12em;font-weight:300;color:var(--ink-2);
+  font-variant-numeric:tabular-nums}
+.stats dd i{font-style:normal;font-family:var(--latin);font-size:9px;letter-spacing:.3em;color:var(--muted);margin-left:8px}
+
+/* ---------- 索引列表 ---------- */
+.arch{padding-bottom:clamp(60px,9vh,110px)}
+.arch-hd{display:flex;align-items:baseline;gap:clamp(14px,2.2vw,28px);padding-top:clamp(30px,5vh,60px);
+  border-top:1px solid var(--line)}
+.arch-hd .num{font-family:var(--latin);font-size:clamp(44px,6vw,80px);line-height:.85;font-weight:200;
+  color:transparent;-webkit-text-stroke:1px rgba(194,160,90,.5);text-shadow:0 0 80px var(--glow)}
+.arch-hd .lab{display:flex;flex-direction:column;gap:7px;padding-bottom:4px}
+.arch-hd .lab b{font-family:var(--serif);font-size:clamp(16px,1.7vw,21px);font-weight:300;letter-spacing:.3em}
+.arch-hd .lab span{font-family:var(--latin);font-size:8.5px;letter-spacing:.4em;color:var(--muted)}
+.arch-hd .rule{flex:1;height:1px;margin-bottom:8px;
+  background:linear-gradient(90deg,var(--line-2),var(--line) 34%,transparent 92%)}
+.arch-hd .cnt{font-family:var(--latin);font-size:9px;letter-spacing:.3em;color:var(--muted);white-space:nowrap}
+
+.list{margin-top:clamp(26px,4vh,44px);border-top:1px solid var(--line)}
+
+/* 条目 */
+.item{position:relative;display:grid;grid-template-columns:clamp(58px,7vw,104px) minmax(0,1fr) auto;
+  align-items:center;gap:clamp(16px,3vw,44px);
+  padding:clamp(22px,3.2vw,34px) clamp(10px,1.4vw,18px);
+  border-bottom:1px solid var(--line);
+  transition:background .6s var(--ease),box-shadow .6s}
+.item::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1px;background:var(--accent);
+  transform:scaleY(0);transform-origin:top;transition:transform .7s var(--ease);box-shadow:0 0 26px var(--glow)}
+.item:hover{background:linear-gradient(90deg,rgba(194,160,90,.055),rgba(194,160,90,.012) 55%,transparent);
+  box-shadow:inset 0 1px 0 rgba(194,160,90,.12)}
+.item:hover::before{transform:scaleY(1)}
+.item .no{font-family:var(--latin);font-size:clamp(22px,2.6vw,34px);font-weight:200;letter-spacing:.06em;
+  color:transparent;-webkit-text-stroke:1px rgba(194,160,90,.42);transition:color .5s,text-shadow .5s}
+.item:hover .no{-webkit-text-stroke:1px transparent;color:var(--accent);text-shadow:0 0 40px var(--glow)}
+.item .body{min-width:0}
+.item .ttl{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.item .ttl h2{font-family:var(--serif);font-size:clamp(17px,2vw,24px);font-weight:300;letter-spacing:.14em}
+.item .ttl span{font-family:var(--latin);font-size:8px;letter-spacing:.3em;color:var(--muted)}
+.item .meta{margin-top:11px;display:flex;gap:7px 22px;flex-wrap:wrap;
+  font-size:11.5px;letter-spacing:.1em;color:var(--muted)}
+.item .meta i{font-style:normal;display:flex;align-items:baseline;gap:7px}
+.item .meta i em{font-style:normal;font-family:var(--latin);font-size:8px;letter-spacing:.28em;color:rgba(142,131,113,.8);text-transform:uppercase}
+.item .meta i b{color:var(--ink-2);font-weight:300;letter-spacing:.12em}
+.item .go{display:flex;flex-direction:column;align-items:flex-end;gap:9px;white-space:nowrap}
+.item .go .d{font-family:var(--latin);font-size:9.5px;letter-spacing:.24em;color:var(--muted)}
+.item .go .t{display:flex;align-items:center;gap:11px;font-family:var(--latin);font-size:9px;letter-spacing:.3em;
+  color:rgba(216,208,195,.62);transition:color .5s}
+.item .go .t s{display:block;width:clamp(24px,2.6vw,40px);height:1px;background:var(--line-2);text-decoration:none;
+  transition:width .6s var(--ease),background .5s}
+.item:hover{background:linear-gradient(90deg,rgba(194,160,90,.07),rgba(194,160,90,.015) 55%,transparent)}
+.item:hover .go .t{color:var(--accent)}
+.item:hover .go .t s{width:clamp(36px,4.4vw,66px);background:var(--accent);box-shadow:0 0 18px var(--accent)}
+.item:hover .body{transform:translateX(4px)}
+.item .body{transition:transform .6s var(--ease)}
+
+/* 空态 */
+.empty{position:relative;margin-top:clamp(26px,4vh,44px);padding:clamp(46px,9vh,92px) clamp(24px,4vw,60px);
+  border:1px dashed rgba(194,160,90,.26);text-align:center;
+  background:
+    repeating-linear-gradient(135deg,transparent 0 14px,var(--hatch) 14px 15px),
+    linear-gradient(160deg,var(--bg-2),var(--bg))}
+.empty::before,.empty::after{content:"";position:absolute;width:1px;height:26px;background:var(--line-2)}
+.empty::before{left:0;top:0}
+.empty::after{right:0;bottom:0}
+.empty .big{font-family:var(--serif);font-size:clamp(24px,3.4vw,42px);font-weight:200;letter-spacing:.24em;color:var(--muted)}
+.empty .en{margin-top:12px;font-family:var(--latin);font-size:9px;letter-spacing:.42em;color:var(--accent);opacity:.8}
+.empty p{margin-top:clamp(18px,3vh,26px);font-size:12.5px;line-height:2.1;letter-spacing:.06em;color:var(--muted)}
+
+/* ---------- 页脚 ---------- */
+.foot{border-top:1px solid var(--line)}
+.foot-in{padding:clamp(34px,6vh,58px) 0 clamp(26px,4vh,40px);display:flex;justify-content:space-between;
+  align-items:flex-end;gap:24px;flex-wrap:wrap}
+.foot-in .brand{display:flex;flex-direction:column;gap:8px}
+.foot-in .brand b{font-family:var(--serif);font-size:clamp(15px,1.6vw,19px);font-weight:300;letter-spacing:.3em}
+.foot-in .brand span{font-family:var(--latin);font-size:8px;letter-spacing:.4em;color:var(--muted)}
+.foot-in .cinfo{display:flex;gap:clamp(20px,3vw,44px);flex-wrap:wrap}
+.foot-in .cinfo i{font-style:normal;display:flex;flex-direction:column;gap:5px}
+.foot-in .cinfo i em{font-style:normal;font-family:var(--latin);font-size:8px;letter-spacing:.4em;color:var(--muted)}
+.foot-in .cinfo i b{font-family:var(--serif);font-size:13px;font-weight:300;letter-spacing:.14em;color:var(--ink-2)}
+.foot-bar{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;border-top:1px solid var(--line);
+  padding:14px 0 18px;font-family:var(--latin);font-size:8px;letter-spacing:.32em;color:var(--muted)}
+
+/* ---------- 入场 ---------- */
+.rv{opacity:0;transform:translateY(22px);transition:opacity .95s var(--ease),transform .95s var(--ease);transition-delay:var(--d,0s)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- 响应式 ---------- */
+@media (max-width:980px){
+  :root{--rail:0px}
+  .rail{display:none}
+  .prog{left:0}
+}
+@media (max-width:720px){
+  .item{grid-template-columns:auto minmax(0,1fr);grid-template-areas:"no body" "go go";gap:12px 16px}
+  .item .no{grid-area:no;align-self:start}
+  .item .body{grid-area:body}
+  .item .go{grid-area:go;justify-content:flex-end}
+  .item .go s{width:34px}
+  .hero-top{font-size:8px}
+  .hero-top .r{display:none}
+  .stats{grid-template-columns:1fr 1fr}
+  .arch-hd .num{font-size:clamp(38px,12vw,56px)}
+  .arch-hd .rule{display:none}
+  .foot-in{flex-direction:column;align-items:flex-start}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition-duration:.01ms !important;animation-duration:.01ms !important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="prog"><i id="progBar"></i></div>
+
+<aside class="rail">
+  <div class="mark">瑞林装饰</div>
+  <div class="dot"></div>
+  <div class="en">RULIN DESIGN</div>
+</aside>
+
+<main>
+
+  <!-- 首屏 -->
+  <header class="hero wrap">
+    <div class="inner">
+      <div class="hero-top">
+        <div><b>瑞林装饰</b> ／ RULIN DESIGN</div>
+        <div class="r">PROPOSAL ARCHIVE ／ <span id="yearNow">2026</span></div>
+      </div>
+
+      <div class="hero-main">
+        <p class="kicker rv"><s></s>DESIGN ARCHIVE</p>
+        <h1 class="rv" style="--d:.08s">提案<em>索引</em></h1>
+        <p class="sub rv" style="--d:.18s">每一次沟通的落点，都归档在这里。<br>按交付先后排列，点开任意一条，即可进入该项目的完整提案。</p>
+
+        <dl class="stats rv" style="--d:.28s">
+          <div><dt>TOTAL ／ 归档数</dt><dd id="stTotal">00<i>个</i></dd></div>
+          <div><dt>YEARS ／ 年份</dt><dd id="stYears">—</dd></div>
+          <div><dt>LATEST ／ 最近更新</dt><dd id="stLatest">—</dd></div>
+        </dl>
+      </div>
+    </div>
+  </header>
+
+  <!-- 索引 -->
+  <section class="arch wrap">
+    <div class="inner">
+      <div class="arch-hd rv">
+        <div class="num">01</div>
+        <div class="lab"><b>全部提案</b><span>ALL PROPOSALS</span></div>
+        <div class="rule"></div>
+        <div class="cnt" id="archCnt">00 RECORDS</div>
+      </div>
+      <div id="archBody"></div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="foot wrap">
+    <div class="inner">
+      <div class="foot-in">
+        <div class="brand"><b>瑞林装饰</b><span>RULIN DESIGN ／ 空间设计提案</span></div>
+        <div class="cinfo">
+          <i><em>TEL ／ 电话</em><b>155-4286-2273</b></i>
+          <i><em>WECHAT ／ 微信</em><b>renjiahui2356</b></i>
+        </div>
+      </div>
+      <div class="foot-bar">
+        <span>RULIN DESIGN ／ 瑞林装饰</span>
+        <span>PROPOSAL INDEX</span>
+      </div>
+    </div>
+  </footer>
+
+</main>
+
+<script>
+/* ======================================================================
+   提案索引数据
+   新增一个项目时，在数组最前面追加一条即可（字段缺省会自动隐藏）：
+   {
+     slug   : "wukuang-1601",                 // 对应 proposals/ 下的文件名
+     title  : "五矿万境水岸花园",              // 小区 / 项目名
+     unit   : "21-1601",                      // 房号（可留空）
+     client : "林先生",                        // 客户称谓
+     area   : "205 ㎡",
+     type   : "四室两厅",
+     style  : "现代 · 克制",
+     budget : "60 万",
+     date   : "2026-12",                      // 交付年月
+     href   : "proposals/wukuang-1601.html"   // 提案页地址
+   }
+   ====================================================================== */
+const PROJECTS = [
+  /* 目前尚无归档提案：填写模板回传后，这里会自动新增条目 */
+];
+
+(function(){
+  const list = [...PROJECTS].sort((a,b)=> String(b.date||'').localeCompare(String(a.date||'')));
+
+  /* 统计 */
+  const total = document.getElementById('stTotal');
+  const years = document.getElementById('stYears');
+  const latest= document.getElementById('stLatest');
+  const cnt   = document.getElementById('archCnt');
+
+  total.innerHTML = String(list.length).padStart(2,'0') + '<i>个</i>';
+  cnt.textContent = String(list.length).padStart(2,'0') + ' RECORDS';
+
+  const ys = [...new Set(list.map(p=> (p.date||'').slice(0,4)).filter(Boolean))].sort();
+  years.textContent = ys.length ? (ys.length>1 ? ys[0]+' — '+ys[ys.length-1] : ys[0]) : '—';
+  latest.textContent = list.length ? (list[0].date||'—') : '—';
+
+  /* 列表 */
+  const body = document.getElementById('archBody');
+
+  if(!list.length){
+    body.innerHTML = `
+      <div class="empty rv">
+        <div class="big">尚未归档</div>
+        <div class="en">ARCHIVE IS EMPTY</div>
+        <p>此页为提案的总目录。<br>新项目填写完成后，会在这里生成一条独立提案，点开即可翻阅。</p>
+      </div>`;
+  }else{
+    body.innerHTML = `<div class="list">` + list.map((p,i)=>{
+      const meta = [
+        p.client ? `<i><em>CLIENT</em><b>${p.client}</b></i>` : '',
+        p.area   ? `<i><em>AREA</em><b>${p.area}</b></i>` : '',
+        p.type   ? `<i><em>TYPE</em><b>${p.type}</b></i>` : '',
+        p.style  ? `<i><em>STYLE</em><b>${p.style}</b></i>` : '',
+        p.budget ? `<i><em>BUDGET</em><b>${p.budget}</b></i>` : ''
+      ].filter(Boolean).join('');
+      return `
+      <a class="item rv" style="--d:${(i*.05).toFixed(2)}s" href="${p.href||'#'}">
+        <div class="no">${String(i+1).padStart(2,'0')}</div>
+        <div class="body">
+          <div class="ttl"><h2>${p.title||'未命名项目'}</h2>${p.unit?`<span>${p.unit}</span>`:''}</div>
+          <div class="meta">${meta}</div>
+        </div>
+        <div class="go">
+          <span class="d">${p.date||''}</span>
+          <span class="t"><s></s>阅读提案</span>
+        </div>
+      </a>`;
+    }).join('') + `</div>`;
+  }
+
+  /* 入场动画 */
+  const io = new IntersectionObserver(es=>{
+    es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  },{threshold:.12});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+  /* 进度条 */
+  const bar = document.getElementById('progBar');
+  const onScroll = ()=>{
+    const h = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (h>0 ? scrollY/h*100 : 0) + '%';
+  };
+  addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  document.getElementById('yearNow').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
