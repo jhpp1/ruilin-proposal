@@ -680,8 +680,9 @@ document.getElementById('cover').querySelectorAll('.rv').forEach(el=>el.classLis
 /* 每层一条，顺序即楼层顺序；单层住宅只留一条即可 */
 const BASE=[
   {name:'一层',en:'F1',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OvcAbZJXQoF26GxHWUQcH08Ln2c'},
-  // {name:'二层',en:'F2',img:'二层原始结构图'},
-  // {name:'三层',en:'F3',img:'三层原始结构图'},
+  {name:'二层',en:'F2',img:''},
+  {name:'三层',en:'F3',img:''},
+  // 单层住宅只保留「一层」一条；别墅按实际层数增减，最多 6 层
 ];
 (function(){
   const frame=document.getElementById('baseFrame'),
