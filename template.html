@@ -226,8 +226,23 @@ body.intro-on .cover-foot{opacity:0;transform:translateY(22px)}
 
 /* 左侧原始结构：吸附 */
 .plan-base{position:sticky;top:clamp(88px,11vh,124px)}
-.plan-base .frame{aspect-ratio:1.24}
+.plan-base .frame{aspect-ratio:1.24;transition:border-color .45s}
 .plan-base .cap b{font-size:12.5px}
+
+/* 别墅多层：原始结构楼层切换 */
+.base-nav{display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap}
+.base-nav button{
+  display:flex;align-items:baseline;gap:9px;padding:7px 12px 6px;
+  border:1px solid var(--line);background:linear-gradient(158deg,rgba(255,255,255,.026),transparent 62%);
+  font-family:var(--latin);font-size:8.5px;letter-spacing:.24em;color:var(--muted);
+  transition:border-color .4s,color .4s,box-shadow .4s,background .4s;
+}
+.base-nav button em{font-style:normal;font-family:var(--serif);font-size:11px;letter-spacing:.16em}
+.base-nav button:hover{border-color:var(--line-2);color:var(--ink-2)}
+.base-nav button.on{border-color:var(--line-2);color:var(--ink);box-shadow:0 0 30px -14px var(--accent);
+  background:linear-gradient(158deg,rgba(194,160,90,.075),transparent 62%)}
+.base-nav button.on em{color:var(--accent)}
+.plan-base .frame.zoom:hover{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 80px -26px var(--glow)}
 
 /* 右侧方案：竖排，可无限增版 */
 .plan-list{display:flex;flex-direction:column;gap:clamp(32px,5vh,56px)}
@@ -540,10 +555,13 @@ body.intro-on .cover-foot{opacity:0;transform:translateY(22px)}
       </div>
 
       <div class="plan-grid">
-        <figure class="plate-fig plan-base rv">
-          <div class="frame"><img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OvcAbZJXQoF26GxHWUQcH08Ln2c" alt="原始结构"></div>
-          <figcaption class="cap"><b>原始结构</b><span>ORIGINAL</span></figcaption>
-        </figure>
+        <div class="plan-base rv">
+          <div class="base-nav" id="baseNav"></div>
+          <figure class="plate-fig">
+            <div class="frame" id="baseFrame"></div>
+            <figcaption class="cap"><b id="baseName">原始结构</b><span id="baseEn">ORIGINAL</span></figcaption>
+          </figure>
+        </div>
 
         <div class="plan-list" id="planList"></div>
       </div>
@@ -658,6 +676,45 @@ const io=new IntersectionObserver(es=>{
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 document.getElementById('cover').querySelectorAll('.rv').forEach(el=>el.classList.add('in'));
 
+/* ---------- 原始结构：支持别墅多层 ---------- */
+/* 每层一条，顺序即楼层顺序；单层住宅只留一条即可 */
+const BASE=[
+  {name:'一层',en:'F1',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/OvcAbZJXQoF26GxHWUQcH08Ln2c'},
+  // {name:'二层',en:'F2',img:'二层原始结构图'},
+  // {name:'三层',en:'F3',img:'三层原始结构图'},
+];
+(function(){
+  const frame=document.getElementById('baseFrame'),
+        nav=document.getElementById('baseNav'),
+        nm=document.getElementById('baseName'),
+        en=document.getElementById('baseEn');
+  if(!frame) return;
+  const multi=BASE.length>1;
+  let cur=0;
+
+  nav.innerHTML=multi?BASE.map((b,i)=>
+    `<button data-i="${i}">${String(i+1).padStart(2,'0')}<em>${b.name||'第'+(i+1)+'层'}</em></button>`).join(''):'';
+  nav.style.display=multi?'':'none';
+
+  const paint=()=>{
+    const b=BASE[cur]||{};
+    frame.innerHTML=b.img
+      ? `<img src="${b.img}" alt="${b.name||''}原始结构">`
+      : `<div class="ph"><b>原始结构</b>ORIGINAL PLAN</div>`;
+    frame.classList.toggle('zoom',!!b.img);
+    frame.dataset.cap='原始结构'+(multi?' · '+(b.name||''):'');
+    frame.dataset.en=multi?(b.en||'F'+(cur+1)):'ORIGINAL';
+    nm.textContent='原始结构'+(multi?' · '+(b.name||''):'');
+    en.textContent=multi?'ORIGINAL · '+(b.en||'F'+(cur+1)):'ORIGINAL';
+    [...nav.children].forEach((btn,i)=>btn.classList.toggle('on',i===cur));
+  };
+  nav.addEventListener('click',e=>{
+    const btn=e.target.closest('button'); if(!btn) return;
+    cur=+btn.dataset.i; paint();
+  });
+  paint();
+})();
+
 /* ---------- 平面方案：按版数自动排 ---------- */
 const PLANS=[
   {name:'方案一',en:'SCHEME 01',img:'https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/E48Ibq9OgoFZKJxzgiscLyfXn9M',note:'拆厨房与餐厅之间的隔墙，餐厨一体，玄关补一组到顶鞋柜。'},
@@ -678,14 +735,6 @@ const PLANS=[
       <p class="note">${p.note||''}</p>
     </div>`).join('');
   list.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
-  /* 原始结构也进查看器 */
-  const baseFrame=document.querySelector('.plan-base .frame');
-  if(baseFrame.querySelector('img')){
-    baseFrame.classList.add('zoom');
-    baseFrame.dataset.cap='原始结构';
-    baseFrame.dataset.en='ORIGINAL';
-  }
 
   /* 放大查看：滚轮／双指缩放，拖动平移，双击放大 */
   const vw=document.getElementById('viewer'),vi=document.getElementById('vImg'),
